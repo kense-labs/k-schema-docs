@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `820f35b393fe2fb5fcd169609155dedc2d8b8912`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1aad5c31d69db67a2790c4170841e04d09308e17`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为契约接口 Markdown 文档确定性生成器，输出规范标题与字段表（名称/类型/必填），拒绝空标题或含竖线破坏表格的字段。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 2 个，为假的有 14 个。
 - 输入边界为覆盖合法标题/字段、空标题、含 | 字符破坏表格与必填标记共 24 组样本。
-- 契约文件 SHA-256 为 `5be7470200e6dabdf51c1ffcec38ac87c13286120f21babf8eae0dc524c630e2`。
+- 契约文件 SHA-256 为 `6d6acb8ba01f3ef4c4137ba37f3e6f56cca6e7948c4f39d0b85a5389bc1159b9`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if core::has_pipe(f.name[..]) || core::has_pipe(f.ftype[..]) {` 改为 `if core::has_pipe(f.name[..]) && core::has_pipe(f.ftype[..]) {` 后，第 10 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if schema_docs_core::has_pipe(f.name[..]) || schema_docs_core::has_pipe(f.ftype[..]) {` 改为 `if schema_docs_core::has_pipe(f.name[..]) && schema_docs_core::has_pipe(f.ftype[..]) {` 后，第 10 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

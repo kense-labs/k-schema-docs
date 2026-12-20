@@ -1,6 +1,6 @@
 # k-schema-docs
 
-K0398 · 接口文档生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0398 · 接口文档生成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 契约接口 Markdown 文档确定性生成器，输出规范标题与字段表（名称/类型/必填），拒绝空标题或含竖线破坏表格的字段。
 
@@ -11,7 +11,7 @@ K0398 · 接口文档生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_docs;`：
 
 ```sh
-k add kense-labs/k-schema-docs --version "^0.1.0"
+k add kense-labs/k-schema-docs --version "^0.1.1"
 k lock
 k audit
 ```
