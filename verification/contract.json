@@ -2,7 +2,7 @@
   "scope": "契约接口 Markdown 文档确定性生成器，输出规范标题与字段表（名称/类型/必填），拒绝空标题或含竖线破坏表格的字段。",
   "domain": "覆盖合法标题/字段、空标题、含 | 字符破坏表格与必填标记共 24 组样本。",
   "mutant": [
-    "if core::has_pipe(f.name[..]) || core::has_pipe(f.ftype[..]) {",
-    "if core::has_pipe(f.name[..]) && core::has_pipe(f.ftype[..]) {"
+    "if schema_docs_core::has_pipe(f.name[..]) || schema_docs_core::has_pipe(f.ftype[..]) {",
+    "if schema_docs_core::has_pipe(f.name[..]) && schema_docs_core::has_pipe(f.ftype[..]) {"
   ]
 }

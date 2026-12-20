@@ -1,7 +1,7 @@
 namespace schema_docs;
 
 import std;
-import .internal.core;
+import .internal.schema_docs_core;
 
 struct DocField {
     name:     u8[..23] = "",
@@ -23,7 +23,7 @@ fn docs_diagnostic(rc: i64) -> const u8[:] {
 
 fn render_docs(title: const u8[:], fields: const DocField[:], out: DocsOut&) -> i64 {
     out = DocsOut { .. };
-    if title.len == 0 || core::has_pipe(title) {
+    if title.len == 0 || schema_docs_core::has_pipe(title) {
         return 1;
     }
     var buf = str("# ");
@@ -34,7 +34,7 @@ fn render_docs(title: const u8[:], fields: const DocField[:], out: DocsOut&) -> 
         if f.name.len == 0 || f.ftype.len == 0 {
             return 2;
         }
-        if core::has_pipe(f.name[..]) || core::has_pipe(f.ftype[..]) {
+        if schema_docs_core::has_pipe(f.name[..]) || schema_docs_core::has_pipe(f.ftype[..]) {
             return 2;
         }
         buf.append("| ");

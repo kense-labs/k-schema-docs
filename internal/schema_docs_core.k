@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_docs_core;
 
 import std;
 
