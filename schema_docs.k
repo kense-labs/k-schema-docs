@@ -14,14 +14,14 @@ struct DocsOut {
     rows:     i64       = 0,
 }
 
-fn docs_diagnostic(rc: i64) -> const u8[:] {
+inline fn docs_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_title"; }
     if rc == 2 { return "unescaped_table_delimiter"; }
     return "output_overflow";
 }
 
-fn render_docs(title: const u8[:], fields: const DocField[:], out: DocsOut&) -> i64 {
+inline fn render_docs(title: const u8[:], fields: const DocField[:], out: DocsOut&) -> i64 {
     out = DocsOut { .. };
     if title.len == 0 || schema_docs_core::has_pipe(title) {
         return 1;
